@@ -185,17 +185,34 @@ app.get("/healthz", async () => {
   return { status: "ok" };
 });
 
-// Decoration for the login page: the form this app prints, with made-up rows.
-const LOGIN_ART = `<div class="paper">
-  <div class="paper-head"><img class="logo" src="/assets/brac-logo.png" alt="" width="84" height="28" /><div><strong>মাইক্রোফাইন্যান্স কর্মসূচি</strong>প্রগতি<strong>কিস্তি আদায়ের সিডিউল</strong></div></div>
-  <div class="paper-meta"><span>কর্মীর নাম:</span><span>শাখাঃ</span><span>এলাকাঃ</span><span>অঞ্চলঃ</span><span></span></div>
-  <table><colgroup><col style="width:9%"><col style="width:33%"><col style="width:15%"><col style="width:13%"><col style="width:15%"><col style="width:15%"></colgroup>
-  <thead><tr><th>ক্রমিক</th><th>উদ্যোক্তার নাম</th><th>সদস্য নং</th><th>কিস্তি নং</th><th>পরিমাণ</th><th>আদায়</th></tr></thead><tbody>${
-    Array.from({ length: 26 }, (_, i) => {
-      const name = ["রহিমা বেগম", "আব্দুল করিম", "সালমা খাতুন", "শাহিনুর রহমান", "হাসিনা আক্তার", "মমতাজ বেগম", "রফিকুল ইসলাম"][i % 7];
-      const amount = bnNumber(1500 + ((i * 7) % 9) * 250);
-      return `<tr><td class="c">${bnNumber(i + 1)}</td><td>${name}</td><td class="c">${toBengaliDigits(1204 + i * 3)}</td><td class="c">${bnNumber(3 + (i * 5) % 9)}</td><td class="r">${amount}</td><td class="r">${i < 9 ? amount : ""}</td></tr>`;
-    }).join("")}</tbody></table></div>`;
+// Decoration for the login page: a message, a preview of the printed form with made-up rows, and three features.
+const LOGIN_ART = (() => {
+  const rows = Array.from({ length: 6 }, (_, i) => {
+    const name = ["রহিমা বেগম", "আব্দুল করিম", "সালমা খাতুন", "শাহিনুর রহমান", "হাসিনা আক্তার", "মমতাজ বেগম", "রফিকুল ইসলাম"][i % 7];
+    const amount = bnNumber(1500 + ((i * 7) % 9) * 250);
+    return `<tr><td class="c">${bnNumber(i + 1)}</td><td>${name}</td><td class="c">${toBengaliDigits(1204 + i * 3)}</td><td class="r">${amount}</td><td class="r">${i < 4 ? amount : ""}</td></tr>`;
+  }).join("");
+  const feature = (name: Parameters<typeof icon>[0], text: string) => `<li><span>${icon(name, 18)}</span>${text}</li>`;
+  return `<div class="art-inner">
+    <div class="art-copy">
+      <h2>মাঠের কিস্তির হিসাব,<br />ছাপার জন্য তৈরি।</h2>
+      <p>গুগল শিট বা নিজের লেখা তালিকা থেকে এক ক্লিকে অফিসের ফর্মে সাজানো PDF।</p>
+    </div>
+    <div class="art-stage">
+      <div class="paper">
+        <div class="paper-head"><img class="logo" src="/assets/brac-logo.png" alt="" width="66" height="22" /><div><strong>মাইক্রোফাইন্যান্স কর্মসূচি</strong>প্রগতি<strong>কিস্তি আদায়ের সিডিউল</strong></div></div>
+        <div class="paper-meta"><span>শাখাঃ মিরপুর</span><span>এলাকাঃ ঢাকা উত্তর</span><span>মাসঃ জানুয়ারি</span></div>
+        <table><colgroup><col style="width:11%"><col style="width:35%"><col style="width:18%"><col style="width:18%"><col style="width:18%"></colgroup>
+        <thead><tr><th>ক্রমিক</th><th>উদ্যোক্তার নাম</th><th>সদস্য নং</th><th>পরিমাণ</th><th>আদায়</th></tr></thead><tbody>${rows}</tbody></table>
+        <div class="paper-foot">মোট আদায়: ${bnNumber(9500)} টাকা</div>
+      </div>
+      <div class="art-badge"><span>${icon("check", 18)}</span><div><strong>PDF তৈরি হয়েছে</strong>২ পৃষ্ঠা · A4</div></div>
+    </div>
+    <ul class="art-features">
+      ${feature("sheet", "গুগল শিট থেকে সরাসরি")}${feature("check", "লেখার সাথে সাথে সংরক্ষণ")}${feature("pdf", "A4 মাপে হুবহু ছাপা")}
+    </ul>
+  </div>`;
+})();
 
 app.get("/login", async (req, reply) => {
   const sess = getSession(req);

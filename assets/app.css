@@ -241,15 +241,36 @@ dialog.confirm p{margin-top:8px;color:var(--muted)}
 .login-form .logo{width:120px;height:40px;margin-bottom:32px}
 .login-form h1{margin-bottom:4px}
 .login-form>p{margin-bottom:28px;color:var(--muted)}
-.login-art{position:sticky;top:0;height:100dvh;display:flex;align-items:flex-start;justify-content:center;padding:72px 48px 0;overflow:hidden;background:var(--primary)}
-.paper{width:100%;max-width:560px;min-height:900px;padding:36px 32px;background:#fff;box-shadow:0 24px 60px rgba(60,0,36,.35);font-size:.75rem;line-height:1.4}
-.paper-head{display:grid;grid-template-columns:84px 1fr 84px;align-items:start;margin-bottom:24px;text-align:center}
-.paper-head strong{display:block;font-size:.875rem}
-.paper-meta{display:flex;justify-content:space-between;margin-bottom:14px}
+.login-art{position:sticky;top:0;height:100dvh;display:flex;align-items:center;justify-content:center;padding:48px clamp(32px,5vw,72px);overflow:hidden;color:#fff;
+  background:radial-gradient(120% 80% at 100% 0%,#D4127F 0%,transparent 55%),radial-gradient(90% 70% at 0% 100%,#5A0038 0%,transparent 60%),linear-gradient(160deg,#B0006B,#7A004B)}
+.login-art::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1px);background-size:22px 22px;
+  mask-image:linear-gradient(180deg,#000,transparent 70%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 70%)}
+.art-inner{position:relative;display:flex;flex-direction:column;gap:clamp(24px,4vh,40px);width:100%;max-width:520px}
+.art-copy h2{margin:0 0 10px;font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.35;color:#fff}
+.art-copy p{margin:0;max-width:420px;color:rgba(255,255,255,.82)}
+.art-stage{position:relative;margin-bottom:12px;padding:0 8px}
+.paper{position:relative;padding:22px 22px 0;background:#fff;color:#1E1B24;border-radius:6px;font-size:.6875rem;line-height:1.4;
+  box-shadow:0 30px 60px -12px rgba(40,0,24,.55);padding-bottom:18px}
+.art-stage::before,.art-stage::after{content:"";position:absolute;left:28px;right:28px;bottom:-10px;height:20px;border-radius:0 0 6px 6px;background:rgba(255,255,255,.28)}
+.art-stage::after{left:48px;right:48px;bottom:-20px;background:rgba(255,255,255,.14)}
+.paper-foot{margin-top:14px;padding-top:6px;border-top:1px dashed #b9b3c0;color:#5F5968}
+.paper-head{display:grid;grid-template-columns:66px 1fr 66px;align-items:start;margin-bottom:14px;text-align:center}
+.paper-head strong{display:block;font-size:.75rem}
+.paper-meta{display:flex;justify-content:space-between;margin-bottom:10px;color:#3a3542}
 .paper table{width:100%;border-collapse:collapse;table-layout:fixed}
-.paper th,.paper td{height:26px;padding:0 6px;border:1px solid #1E1B24;text-align:left;font-weight:400;overflow:hidden;white-space:nowrap}
-.paper th{background:#f0f0f0;font-weight:700;text-align:center}
+.paper th,.paper td{height:22px;padding:0 5px;border:1px solid #2a2630;text-align:left;font-weight:400;overflow:hidden;white-space:nowrap}
+.paper th{background:#f1eff3;font-weight:700;text-align:center}
 .paper .c{text-align:center}.paper .r{text-align:right}
+.art-badge{position:absolute;z-index:1;right:-12px;bottom:-26px;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:12px;background:#fff;color:var(--text);
+  font-size:.8125rem;line-height:1.35;color:var(--muted);box-shadow:0 16px 36px -8px rgba(40,0,24,.5)}
+.art-badge strong{display:block;color:var(--text);font-size:.875rem}
+.art-badge>span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--success-tint);color:var(--success)}
+.art-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none;font-size:.875rem;color:rgba(255,255,255,.92)}
+.art-features li{display:flex;flex-direction:column;align-items:flex-start;gap:8px;line-height:1.4}
+.art-features span{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.14)}
+@media (max-height:600px){.art-stage{display:none}}
+@media (prefers-reduced-motion:no-preference){.paper{animation:art-in .6s ease-out both}.art-badge{animation:art-in .6s .25s ease-out both}}
+@keyframes art-in{from{opacity:0;translate:0 12px}}
 
 /* ---------- Small screens ---------- */
 @media (max-width:900px){
