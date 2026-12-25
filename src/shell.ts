@@ -27,7 +27,7 @@ export function shell(title: string, body: string, opts: ShellOptions = {}): str
   ${user ? `<button class="btn btn-quiet btn-icon nav-toggle" type="button" aria-label="মেনু" aria-expanded="false" aria-controls="appNav">${icon("menu", 24)}</button>
   <nav class="app-nav" id="appNav" aria-label="মূল মেনু">
     ${link("/", "শিট থেকে PDF", "sheet")}
-    ${link("/schedules", "আমার সিডিউল", "list")}
+    ${link("/schedules", "ক্রিয়েট ম্যানুয়াল শেডিউল", "list")}
     ${link("/history", "PDF ইতিহাস", "history")}
     ${role === "admin" ? link("/admin/users", "ব্যবহারকারী", "users") : ""}
     <div class="nav-account">
