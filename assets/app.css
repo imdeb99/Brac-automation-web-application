@@ -272,6 +272,33 @@ dialog.confirm p{margin-top:8px;color:var(--muted)}
 @media (prefers-reduced-motion:no-preference){.paper{animation:art-in .6s ease-out both}.art-badge{animation:art-in .6s .25s ease-out both}}
 @keyframes art-in{from{opacity:0;translate:0 12px}}
 
+/* ---------- Home ---------- */
+.home-hero{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);overflow:hidden;margin-bottom:24px}
+.hero-main{padding:32px 36px}
+.hero-main h1{font-size:1.75rem}
+.hero-main>p{margin:6px 0 24px;color:var(--muted);max-width:56ch}
+.hero-main .alert{margin-bottom:16px}
+.hero-form{display:flex;gap:12px}
+.hero-input{position:relative;flex:1;min-width:0}
+.hero-input svg{position:absolute;left:14px;top:50%;translate:0 -50%;color:var(--muted);pointer-events:none}
+.hero-input input{width:100%;min-height:52px;padding-left:44px;font-size:1rem}
+.hero-form .btn{min-height:52px;padding:0 28px}
+.hero-main .steps{margin:28px 0 0;padding-top:20px;border-top:1px solid var(--line)}
+.hero-help{padding:32px;border-left:1px solid var(--line);background:linear-gradient(160deg,var(--primary-tint),var(--surface) 75%)}
+.hero-help h2{margin-bottom:16px}
+.hero-help .howto .step-num{background:var(--surface);box-shadow:0 0 0 1px var(--line)}
+.home-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:24px;align-items:start}
+.file-icon,.feature-icon{flex-shrink:0;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--primary-tint);color:var(--primary)}
+.empty-compact{padding:40px 24px}
+.home-manual .feature-icon{margin-bottom:14px}
+.home-manual p{margin:6px 0 16px;color:var(--muted);font-size:.9375rem}
+.mini-list{margin:0 0 16px;padding:0;list-style:none;border:1px solid var(--line);border-radius:var(--radius-sm)}
+.mini-list li+li{border-top:1px solid var(--line)}
+.mini-list a{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;color:var(--text);font-weight:700;text-decoration:none}
+.mini-list a span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini-list a .muted{flex-shrink:0;font-weight:400;font-size:.875rem}
+.mini-list a:hover{background:var(--surface-2)}
+
 /* ---------- Small screens ---------- */
 @media (max-width:900px){
   :root{--gutter:16px;--header-h:56px}
@@ -292,6 +319,13 @@ dialog.confirm p{margin-top:8px;color:var(--muted)}
   .split{grid-template-columns:minmax(0,1fr)}
   .login{grid-template-columns:minmax(0,1fr)}
   .login-art{display:none}
+  .home-hero,.home-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-main,.hero-help{padding:24px 20px}
+  .hero-help{border-left:0;border-top:1px solid var(--line)}
+  .hero-main h1{font-size:1.5rem}
+  .hero-form{flex-direction:column}
+  .home-grid .list-row{gap:12px;padding:12px 16px}
+  .home-grid .card-head{padding:14px 16px}
   .login-form{justify-content:flex-start;padding-top:64px}
   input,select,textarea{min-height:48px;font-size:1rem}            /* 16px stops iOS from zooming in */
   .btn{min-height:48px}.btn-icon{width:48px}

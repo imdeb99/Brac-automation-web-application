@@ -326,6 +326,7 @@ function steps(current: number): string {
 
 function historyRows(entries: HistoryEntry[]): string {
   return entries.map(e => `<li class="list-row">
+    <span class="file-icon">${icon("pdf")}</span>
     <div class="list-main"><span class="list-title">${escapeHtml(e.tab)}</span><span class="list-meta">${formatDateTime(e.created)}</span></div>
     <a class="btn btn-secondary" href="/files/${encodeURIComponent(e.file)}" aria-label="${escapeHtml(e.tab)} PDF ডাউনলোড">${icon("download")}PDF</a>
   </li>`).join("");
@@ -336,31 +337,46 @@ app.get("/", async (req, reply) => {
   const sess = getSession(req)!;
   const query = req.query as any;
   const recent = listHistory(sess, 5);
+  const schedules = listSchedules(sess.user).slice(0, 3);
   const body = `
-    <div class="page-head"><div><h1>গুগল শিট থেকে PDF</h1><p>শিটের লিংক দিন। তথ্য মিলিয়ে নিয়ে ছাপার উপযোগী A4 PDF ডাউনলোড করুন।</p></div></div>
-    ${steps(0)}
-    <div class="split">
-      <section class="card card-body">
+    <section class="card home-hero">
+      <div class="hero-main">
+        <h1>গুগল শিট থেকে PDF</h1>
+        <p>শিটের লিংক দিন। তথ্য মিলিয়ে নিয়ে ছাপার উপযোগী A4 PDF ডাউনলোড করুন।</p>
         ${query?.err ? alertBox("error", escapeHtml(query.err)) : ""}
         <form method="POST" action="/scan" id="scanForm" class="field">
           <label for="sheetUrl">গুগল শিটের লিংক</label>
-          <div class="input-row">
-            <input id="sheetUrl" name="sheetUrl" type="url" inputmode="url" required autofocus placeholder="https://docs.google.com/spreadsheets/d/…" value="${escapeHtml(query?.u || "")}" />
+          <div class="hero-form">
+            <div class="hero-input">${icon("sheet")}<input id="sheetUrl" name="sheetUrl" type="url" inputmode="url" required autofocus placeholder="https://docs.google.com/spreadsheets/d/…" value="${escapeHtml(query?.u || "")}" /></div>
             <button class="btn" type="submit">শিট খুলুন</button>
           </div>
         </form>
-      </section>
-      <section class="card card-body">
-        <h2 style="margin-bottom:14px">শিটটি আগে শেয়ার করে নিন</h2>
+        ${steps(0)}
+      </div>
+      <aside class="hero-help" aria-labelledby="shareHelp">
+        <h2 id="shareHelp">শিটটি আগে শেয়ার করে নিন</h2>
         <ol class="howto">
           <li><span class="step-num">১</span><span>গুগল শিটে <strong>Share</strong> বোতামে চাপুন</span></li>
           <li><span class="step-num">২</span><span><strong>Anyone with the link</strong> বাছুন, অনুমতি <strong>Viewer</strong> রাখুন</span></li>
           <li><span class="step-num">৩</span><span>সেটিংসে ডাউনলোড বন্ধ থাকলে চালু করুন</span></li>
         </ol>
+      </aside>
+    </section>
+    <div class="home-grid">
+      <section class="card" aria-labelledby="recentPdf">
+        <div class="card-head"><h2 id="recentPdf">সাম্প্রতিক PDF</h2>${recent.length ? '<a href="/history">সব দেখুন</a>' : ""}</div>
+        ${recent.length ? `<ul>${historyRows(recent)}</ul>` : `<div class="empty empty-compact">${icon("pdf")}<p>এখনো কোনো PDF তৈরি হয়নি। শিটের লিংক দিয়ে প্রথম PDF নিলে এখানে দেখা যাবে।</p></div>`}
       </section>
-    </div>
-    ${recent.length ? `<section class="section"><h2>সাম্প্রতিক PDF</h2><div class="card"><ul>${historyRows(recent)}</ul></div>
-      <p style="margin-top:12px"><a href="/history">সব PDF দেখুন</a></p></section>` : ""}`;
+      <section class="card home-manual" aria-labelledby="manualHead">
+        <div class="card-body">
+          <span class="feature-icon">${icon("list")}</span>
+          <h2 id="manualHead">শিট ছাড়াই লিখতে চান?</h2>
+          <p>নিজের সিডিউল এখানেই লিখে রাখুন। লেখার সাথে সাথে সংরক্ষণ হয়, যেকোনো সময় PDF নিতে পারবেন।</p>
+          ${schedules.length ? `<ul class="mini-list">${schedules.map(s => `<li><a href="/schedules/${encodeURIComponent(s.id)}"><span>${escapeHtml(s.title)}</span><span class="muted">${formatDate(s.updated_at)}</span></a></li>`).join("")}</ul>` : ""}
+          <a class="btn btn-secondary btn-block" href="/schedules">${schedules.length ? "সব সিডিউল দেখুন" : `${icon("plus")}প্রথম সিডিউল তৈরি করুন`}</a>
+        </div>
+      </section>
+    </div>`;
   return reply.type(HTML).send(shell("গুগল শিট থেকে PDF", body, { active: "/", user: sess.user, role: sess.role }));
 });
 
