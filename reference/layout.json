@@ -1,0 +1,58 @@
+{
+  "page": {
+    "widthPt": 612,
+    "heightPt": 792,
+    "marginPt": {
+      "top": 80,
+      "right": 45,
+      "bottom": 13,
+      "left": 80
+    }
+  },
+  "columnsPt": [
+    30.36,
+    69.72,
+    39.36,
+    47.52,
+    34.08,
+    47.52,
+    52.68,
+    49.68,
+    46.68,
+    36.36,
+    33.36
+  ],
+  "columnX": [
+    80.04,
+    110.4,
+    180.12,
+    219.48,
+    267.0,
+    301.08,
+    348.6,
+    401.28,
+    450.96,
+    497.64,
+    534.0,
+    567.36
+  ],
+  "rowPitchPt": 15.84,
+  "rowsPerPage": [
+    33,
+    33,
+    34,
+    34,
+    34
+  ],
+  "footerY": 778.4,
+  "borderPt": 0.84,
+  "headerGaps": {
+    "title1to2": 2,
+    "title2to3": 2,
+    "titleToInfo": 4,
+    "infoLine1to2": 2,
+    "infoToTable": 2.7
+  },
+  "keepRowsPerPage": false,
+  "titleToInfoGapMm": 3
+}

@@ -1,0 +1,17 @@
+services:
+  app:
+    build: .
+    init: true
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      # Only used on the very first start, to create the "admin" account.
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      # Address(es) of the HTTPS reverse proxy, e.g. 172.18.0.5 or uniquelocal. See .env.example.
+      TRUST_PROXY: ${TRUST_PROXY:-}
+      SESSION_TTL_HOURS: ${SESSION_TTL_HOURS:-24}
+    volumes:
+      - pdfdata:/data # app.db and the generated PDFs
+volumes:
+  pdfdata:

@@ -1,0 +1,11 @@
+{
+  "aliases": {
+    "serial": ["serial", "ক্রমিক", "ক্রমিক নং", "ক্র নং", "sl", "no", "sn"],
+    "name": ["name", "নাম", "উদ্যোক্তার নাম", "সদস্যের নাম", "member name", "সদস্যের নাম"],
+    "memberNo": ["member no", "memberno", "সদস্য নং", "সদস্য নম্বর", "member number", "id"],
+    "prevDate": ["previous payment date", "prev date", "পূর্ববর্তী মাসের কিস্তি প্রদানের তারিখ", "পূর্ববর্তী তারিখ"],
+    "installmentNo": ["installment no", "kisti no", "কিস্তি নং", "কিস্তি নম্বর", "installment number"],
+    "amount": ["amount", "পরিমাণ", "কিস্তির পরিমাণ", "installment amount"],
+    "savings": ["savings", "সঞ্চয়", "saving"]
+  }
+}
