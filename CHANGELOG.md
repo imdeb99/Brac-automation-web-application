@@ -2,7 +2,7 @@
 
 Purpose: user-visible changes, grouped by version.
 
-> Format: Keep a Changelog. This repository has **no commits or tags**, so version history is reconstructed from the code snapshot on 2026-12-07, not from git.
+> Format: Keep a Changelog. Git history starts on 2026-12-25; earlier entries were reconstructed from code snapshots. No release tags yet.
 
 ## [Unreleased]
 

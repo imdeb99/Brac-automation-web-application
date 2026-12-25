@@ -5,7 +5,6 @@ Purpose: active work, backlog, and completed items.
 ## Now
 
 - [ ] Change the `admin` password: it was still the default on 2026-12-25 (the app asks after login).
-- [ ] Initialize a dedicated git repository in this folder and make the first commit (`.gitignore` is ready).
 - [ ] Build and run the Docker image once; it was written without Docker available.
 
 - [ ] Confirm that deleting `newuser`, `deb` and `user2` on 2026-12-25 was intended; if not, restore them from `data/backup-2026-12-25-before-test-cleanup.db`. Otherwise decide what happens to `user2`'s schedule.
@@ -23,6 +22,7 @@ Purpose: active work, backlog, and completed items.
 
 ## Done
 
+- [x] Own git repository and first push to https://github.com/imdeb99/Brac-automation-web-application — 2026-12-25.
 - [x] Professional redesign of every screen, real fonts, schedule search/copy/delete — 2026-12-25.
 - [x] PDFs are private per user; 105 test schedules removed from `data/app.db` — 2026-12-25.
 - [x] Production hardening and cleanup: security fixes, editor data-loss fixes, Fastify 5, new Docker setup, isolated test suites — 2026-12-25 (details in `CHANGELOG.md`).

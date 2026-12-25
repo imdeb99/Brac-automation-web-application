@@ -10,8 +10,8 @@ Purpose: build, deploy, verify, and roll back the application.
 - Version: `1.0.0`.
 - Runtime: Node.js 22 (Docker base is `node:22-bookworm-slim`).
 - Bundle ID: N/A (web app). `TODO:` only if a native wrapper is created.
-- Repository URL: `TODO:` (no remote configured).
-- Git tags: none (no commits exist).
+- Repository URL: https://github.com/imdeb99/Brac-automation-web-application (public), branch `main`.
+- Git tags: none yet (history starts 2026-12-25).
 
 ## Environment variables
 
@@ -79,7 +79,7 @@ npm run test:e2e     # own server on port 3100, temporary database
 
 ## Release checklist
 
-- [ ] Create a dedicated git repo and tag the release (currently no commits).
+- [ ] Tag the release (`git tag v1.0.0 && git push --tags`).
 - [ ] Confirm `npm ci` and `npm run build` succeed from a clean checkout.
 - [ ] Run `npm run typecheck` and `npm test`; record results.
 - [ ] Run `npm run test:e2e`, or explicitly note it was skipped.

@@ -128,10 +128,10 @@ docker compose up -d --build
 - `DESIGN.md` — tokens, components, print layout.
 - `DECISIONS.md` / `LESSONS.md` — append-only decision and bug logs.
 - `APPSTORE.md` / `RELEASE.md` — distribution status and deployment steps.
-- `CHANGELOG.md` — version history (no git tags yet).
+- `CHANGELOG.md` — version history (no release tags yet).
 
 ## Known gaps
 
-- No dedicated git repository or commit history in this folder.
+- Source: https://github.com/imdeb99/Brac-automation-web-application
 - An admin cannot reset another user's password (delete and recreate the account instead).
 - No UI to delete a saved schedule (API only).

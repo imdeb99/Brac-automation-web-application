@@ -32,7 +32,7 @@ Last updated: 2026-12-25
 - `npm audit`: zod (memory use on oversized input; bodies are capped at 5 MB) and ExcelJS's unzipper/uuid (only Google's XLSX export is parsed). Fixes need major upgrades.
 - Safari and Firefox have not been tested; the browser tests run in Chromium.
 - The printed comment column is narrow (about 8 letters); longer comments are cut off in print. The editor warns about it.
-- No git history.
+- The code is on GitHub at https://github.com/imdeb99/Brac-automation-web-application (public repository, branch `main`). The notes there mention account names, so change the `admin` password before the app is reachable by others.
 
 ## Handoff notes
 

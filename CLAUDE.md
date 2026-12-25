@@ -60,9 +60,10 @@ docker compose up -d
 
 ## Git / commit rules
 
-- **No history exists.** This folder is untracked inside a git repo rooted at `$HOME`; branch `main` has no commits.
-- No commit-message style, branch naming, or tag convention can be inferred.
-- **Recommended (not established):** initialize a repo here, then use Conventional Commits (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`) and short-lived branches.
+- This folder is its own git repository (first commit 2026-12-25). Remote `origin`: https://github.com/imdeb99/Brac-automation-web-application (**public**), branch `main`.
+- Commit messages follow Conventional Commits (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`). Use short-lived branches for larger changes.
+- No tags yet. Commit or push only when the user asks.
+- The repository is public: never commit member data, real passwords, or anything from `data/`.
 - Never commit `data/`, `cookies*.txt`, PDFs, `dist/`, or `.env*` (covered by `.gitignore`).
 
 ## Hard constraints (do NOT)
