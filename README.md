@@ -134,4 +134,3 @@ docker compose up -d --build
 
 - Source: https://github.com/imdeb99/Brac-automation-web-application
 - An admin cannot reset another user's password (delete and recreate the account instead).
-- No UI to delete a saved schedule (API only).
